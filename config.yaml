@@ -1,0 +1,62 @@
+model:
+  hidden_dim: 16
+  dropout: 0.2
+
+training:
+  learning_rate: 0.001
+  batch_size: 2
+  epochs: 10
+  patience: 5
+  grad_clip: 1.0
+
+  loss_weights:
+    w_rain: 1.0
+    w_temp: 1.0
+    w_extreme: 0.5
+    pos_weight: 15.0
+
+  num_workers: 0
+  mixed_precision: false
+  resume_checkpoint: false
+
+  logging:
+    log_interval: 10
+    log_dir: "logs"
+
+data:
+  crop_region: null
+
+  sequence_length: 7
+  history_length: 7
+  prediction_horizon: 1
+
+  min_rain_threshold: 5.0
+
+  train_years:
+    - 2022
+    - 2023
+    - 2024
+
+  val_years:
+    - 2025
+
+  lazy_loading: true
+
+files:
+  rainfall:
+    2022: "data/Rainfall_ind2022_rfp25.grd"
+    2023: "data/Rainfall_ind2023_rfp25.grd"
+    2024: "data/Rainfall_ind2024_rfp25.grd"
+    2025: "data/Rainfall_ind2025_rfp25.grd"
+
+  tmax:
+    2022: "data/Maxtemp_MaxT_2022.GRD"
+    2023: "data/Maxtemp_MaxT_2023.GRD"
+    2024: "data/Maxtemp_MaxT_2024.GRD"
+    2025: "data/Maxtemp_MaxT_2025.GRD"
+
+  tmin:
+    2022: "data/Mintemp_MinT_2022.GRD"
+    2023: "data/Mintemp_MinT_2023.GRD"
+    2024: "data/Mintemp_MinT_2024.GRD"
+    2025: "data/Mintemp_MinT_2025.GRD"
